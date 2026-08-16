@@ -1,0 +1,233 @@
+/* ============================================================
+   SUSSS — Salale University Special Secondary School
+   Design tokens
+   Palette pulled from the school's own crest teal, with an
+   Ethiopian gold used only where the content is about
+   distinction (rank, top scores, honors).
+   ============================================================ */
+
+:root{
+  --ink:        #142522;
+  --teal-900:   #0B3E3C;
+  --teal-700:   #0F5C5B;
+  --teal-500:   #1C7A75;
+  --teal-100:   #DCEAE7;
+  --sage:       #7FA69B;
+  --paper:      #F7F5EF;
+  --paper-dim:  #EFEBE1;
+  --gold:       #C9962F;
+  --gold-dim:   #E9D5A6;
+  --line:       #D8D2C2;
+  --white:      #FFFFFF;
+
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body:    "Source Sans 3", "Inter", -apple-system, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius: 3px;
+  --container: 1180px;
+}
+
+*,*::before,*::after{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin:0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img{ max-width:100%; display:block; }
+a{ color: inherit; }
+h1,h2,h3,h4{
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.12;
+  margin: 0 0 .5em;
+  letter-spacing: -0.01em;
+}
+p{ margin:0 0 1em; }
+.container{
+  width:100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+.eyebrow{
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--teal-500);
+  display:flex;
+  align-items:center;
+  gap:.6em;
+  margin-bottom: .9em;
+}
+.eyebrow::before{
+  content:"";
+  width: 22px; height: 1px;
+  background: var(--gold);
+  display:inline-block;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:.5em;
+  font-family: var(--font-mono);
+  font-size:.82rem;
+  letter-spacing:.03em;
+  text-decoration:none;
+  padding: .85em 1.5em;
+  border-radius: var(--radius);
+  border: 1px solid var(--teal-700);
+  transition: all .18s ease;
+}
+.btn-primary{ background: var(--teal-700); color: var(--white); }
+.btn-primary:hover{ background: var(--teal-900); }
+.btn-ghost{ background: transparent; color: var(--teal-700); }
+.btn-ghost:hover{ background: var(--teal-100); }
+.btn-gold{ background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.btn-gold:hover{ background:#b7862a; }
+
+section{ padding: 88px 0; }
+.section-tight{ padding: 56px 0; }
+.section-alt{ background: var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.section-teal{ background: var(--teal-900); color: var(--paper); }
+.section-teal .eyebrow{ color: var(--gold-dim); }
+
+/* ---------- Header / Nav ---------- */
+.site-header{
+  position: sticky; top:0; z-index: 50;
+  background: rgba(247,245,239,.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 14px 0;
+}
+.brand{
+  display:flex; align-items:center; gap:12px;
+  text-decoration:none; color: var(--ink);
+}
+.brand-mark{
+  width:38px; height:38px; border-radius:50%;
+  background: var(--teal-700);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--paper); font-family:var(--font-display); font-weight:700; font-size:1rem;
+  flex:none;
+}
+.brand-text{ line-height:1.15; }
+.brand-text strong{ display:block; font-family:var(--font-display); font-size:1.02rem; letter-spacing:-.01em;}
+.brand-text span{ display:block; font-family:var(--font-mono); font-size:.66rem; letter-spacing:.08em; color:var(--teal-500); text-transform:uppercase;}
+.nav-links{ display:flex; gap:28px; list-style:none; margin:0; padding:0; font-size:.92rem; }
+.nav-links a{ text-decoration:none; padding: 6px 2px; border-bottom: 1px solid transparent; }
+.nav-links a:hover, .nav-links a.active{ border-color: var(--gold); color: var(--teal-700); }
+.nav-cta{ display:flex; align-items:center; gap:16px; }
+.nav-toggle{ display:none; background:none; border:none; cursor:pointer; }
+
+@media (max-width: 880px){
+  .nav-links{
+    position:fixed; inset: 66px 0 0 0; background: var(--paper);
+    flex-direction:column; padding: 24px 28px; gap:18px; font-size:1.05rem;
+    transform: translateY(-8px); opacity:0; pointer-events:none; transition: all .2s ease;
+  }
+  .nav-links.open{ transform:translateY(0); opacity:1; pointer-events:auto; }
+  .nav-toggle{ display:block; }
+  .nav-cta .btn-ghost{ display:none; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer{ background: var(--teal-900); color: var(--paper-dim); padding: 56px 0 26px; }
+.footer-grid{ display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+.footer-grid h4{ color:var(--white); font-family:var(--font-mono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; font-weight:500; margin-bottom:1em;}
+.footer-grid ul{ list-style:none; margin:0; padding:0; }
+.footer-grid li{ margin-bottom:.55em; font-size:.92rem; }
+.footer-grid a{ text-decoration:none; color: var(--paper-dim); }
+.footer-grid a:hover{ color: var(--gold-dim); }
+.footer-bottom{
+  margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(247,245,239,.15);
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  font-family: var(--font-mono); font-size:.72rem; letter-spacing:.03em; color: var(--sage);
+}
+@media (max-width: 720px){ .footer-grid{ grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Scoresheet component (signature element) ----------
+   Every stats block on the site is rendered as a graded ledger
+   row, echoing the ESSLCE mark-sheet this school is built around. */
+.scoresheet{
+  border: 1px solid var(--line);
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow:hidden;
+}
+.scoresheet-row{
+  display:grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 18px;
+  align-items:center;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.scoresheet-row:last-child{ border-bottom:none; }
+.scoresheet-row .label{ font-size:.95rem; }
+.scoresheet-row .value{
+  font-family: var(--font-mono); font-weight:600; font-size:1.05rem; color: var(--teal-700);
+  min-width: 64px; text-align:right;
+}
+.scoresheet-row .tag{
+  font-family: var(--font-mono); font-size:.68rem; letter-spacing:.06em;
+  padding: 3px 9px; border-radius: 20px; background: var(--teal-100); color: var(--teal-700);
+  text-transform:uppercase; white-space:nowrap;
+}
+.scoresheet-row .tag.gold{ background: var(--gold-dim); color:#7a5b16; }
+
+/* ---------- Cards / grids ---------- */
+.grid{ display:grid; gap: 28px; }
+.grid-2{ grid-template-columns: 1fr 1fr; }
+.grid-3{ grid-template-columns: repeat(3,1fr); }
+.grid-4{ grid-template-columns: repeat(4,1fr); }
+@media (max-width: 900px){ .grid-2,.grid-3,.grid-4{ grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px){ .grid-2,.grid-3,.grid-4{ grid-template-columns: 1fr; } }
+
+.card{
+  background: var(--white); border:1px solid var(--line); border-radius: var(--radius);
+  padding: 26px;
+}
+.card h3{ font-size:1.15rem; }
+
+/* ---------- Placeholder media ---------- */
+.ph{
+  background: repeating-linear-gradient(135deg, var(--teal-100), var(--teal-100) 10px, #cfe2de 10px, #cfe2de 20px);
+  border: 1px dashed var(--teal-500);
+  display:flex; align-items:center; justify-content:center;
+  color: var(--teal-700); font-family: var(--font-mono); font-size:.72rem;
+  letter-spacing:.04em; text-align:center; padding: 10px;
+  min-height: 180px; border-radius: var(--radius);
+}
+
+/* ---------- Page header (interior pages) ---------- */
+.page-hero{
+  padding: 64px 0 52px;
+  background: var(--teal-900); color: var(--paper);
+  border-bottom: 4px solid var(--gold);
+}
+.page-hero h1{ color:var(--white); max-width: 780px; }
+.page-hero p{ color: var(--teal-100); max-width: 620px; font-size:1.05rem; }
+.breadcrumb{ font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color: var(--gold-dim); margin-bottom: 16px; }
+.breadcrumb a{ text-decoration:none; color: var(--gold-dim); opacity:.8; }
+
+/* ---------- Utility ---------- */
+.text-center{ text-align:center; }
+.muted{ color:#5a6864; }
+.mt-0{margin-top:0;} .mb-0{margin-bottom:0;}
+.tag-strip{ display:flex; flex-wrap:wrap; gap:10px; }
+.pill{
+  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.04em;
+  border:1px solid var(--line); padding:6px 12px; border-radius:20px; background:var(--white);
+}
+.form-msg{ font-family: var(--font-mono); font-size:.85rem; padding:12px 16px; border-radius: var(--radius); margin-top:14px; display:none; }
+.form-msg.ok{ background:#e4f2ea; color:#1e6b45; border:1px solid #b7ddc7; }
+.form-msg.err{ background:#fbeaea; color:#a33636; border:1px solid #f0c4c4; }

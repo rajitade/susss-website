@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — SUSSS</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+  .admin-shell{ max-width:920px; margin:0 auto; padding:56px 28px 100px; }
+  .admin-tabs{ display:flex; gap:8px; margin-bottom:28px; border-bottom:1px solid var(--line); }
+  .admin-tab{ padding:10px 4px; margin-right:22px; font-family:var(--font-mono); font-size:.82rem; letter-spacing:.03em; cursor:pointer; border-bottom:2px solid transparent; color:var(--sage); background:none; border-top:none; border-left:none; border-right:none; }
+  .admin-tab.active{ color:var(--teal-700); border-color:var(--gold); }
+  .admin-panel{ display:none; }
+  .admin-panel.active{ display:block; }
+  input,textarea{ font-family:inherit; }
+  table{ width:100%; border-collapse:collapse; font-size:.9rem; }
+  th,td{ text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th{ font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--sage); }
+  .del-btn{ font-family:var(--font-mono); font-size:.72rem; color:#a33636; background:none; border:1px solid #f0c4c4; padding:4px 9px; border-radius:20px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+
+<div class="admin-shell">
+  <div class="eyebrow">Staff only</div>
+  <h1 style="font-size:1.8rem;">Admin panel</h1>
+
+  <!-- LOGIN -->
+  <div id="login-panel" class="card" style="max-width:420px;">
+    <h3>Sign in</h3>
+    <p class="muted" style="font-size:.9rem;">Default password is set in <code>backend/.env</code>. Change it before publishing this site.</p>
+    <form id="login-form">
+      <input required name="password" type="password" placeholder="Admin password" style="width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius); margin:12px 0;">
+      <button type="submit" class="btn btn-primary" style="border:none; cursor:pointer; width:100%; justify-content:center;">Sign in</button>
+    </form>
+    <div id="login-msg" class="form-msg"></div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" style="display:none;">
+    <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+      <button id="logout-btn" class="btn btn-ghost" style="border:1px solid var(--line); cursor:pointer;">Sign out</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="news">News</button>
+      <button class="admin-tab" data-tab="faculty">Faculty</button>
+      <button class="admin-tab" data-tab="inbox">Inbox</button>
+    </div>
+
+    <!-- NEWS TAB -->
+    <div class="admin-panel active" id="tab-news">
+      <div class="card" style="margin-bottom:24px;">
+        <h3>Publish an announcement</h3>
+        <form id="news-form">
+          <div style="display:grid; gap:12px; margin-top:12px;">
+            <input required name="title" placeholder="Title" style="padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius);">
+            <input required name="summary" placeholder="One-line summary (shown on homepage)" style="padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius);">
+            <textarea required name="body" rows="4" placeholder="Full announcement text" style="padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius);"></textarea>
+            <button type="submit" class="btn btn-primary" style="border:none; cursor:pointer; width:fit-content;">Publish</button>
+          </div>
+        </form>
+        <div id="news-msg" class="form-msg"></div>
+      </div>
+      <div class="card"><table id="news-table"><thead><tr><th>Date</th><th>Title</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <!-- FACULTY TAB -->
+    <div class="admin-panel" id="tab-faculty">
+      <div class="card" style="margin-bottom:24px;">
+        <h3>Add a faculty member</h3>
+        <form id="faculty-form">
+          <div class="grid grid-2" style="gap:12px; margin-top:12px;">
+            <input required name="name" placeholder="Full name" style="padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius);">
+            <input required name="role" placeholder="Role (e.g. Department Head)" style="padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius);">
+            <input required name="department" placeholder="Department" style="padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius);">
+          </div>
+          <div style="margin-top:12px;">
+            <label style="font-size:.85rem; font-weight:600;">Profile photo (JPG, PNG, or WEBP — optional)</label>
+            <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" style="width:100%; padding:8px 0; margin-top:4px;">
+          </div>
+          <button type="submit" class="btn btn-primary" style="border:none; cursor:pointer; margin-top:12px;">Add to directory</button>
+        </form>
+        <div id="faculty-msg" class="form-msg"></div>
+      </div>
+      <div class="card"><table id="faculty-table"><thead><tr><th>Name</th><th>Role</th><th>Dept</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <!-- INBOX TAB -->
+    <div class="admin-panel" id="tab-inbox">
+      <div class="card">
+        <h3>Contact &amp; admissions submissions</h3>
+        <p class="muted" style="font-size:.88rem;">Read-only. Reply directly by email or phone.</p>
+        <table id="inbox-table"><thead><tr><th>Date</th><th>Type</th><th>From</th><th>Details</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="site-footer" class="site-footer"></footer>
+<script src="js/layout.js"></script>
+<script src="js/api.js"></script>
+<script>
+let ADMIN_TOKEN = sessionStorage.getItem("susss_admin_token") || null;
+
+function authedFetch(path, opts = {}) {
+  const isFormData = opts.body instanceof FormData;
+  const headers = { "Authorization": `Bearer ${ADMIN_TOKEN}`, ...(opts.headers||{}) };
+  // Let the browser set the multipart boundary itself — don't force JSON here.
+  if (!isFormData) headers["Content-Type"] = "application/json";
+  return fetch(`${API_BASE}/api/${path}`, { ...opts, headers });
+}
+
+function showDashboard() {
+  document.getElementById("login-panel").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+  loadNews(); loadFaculty(); loadInbox();
+}
+
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const password = new FormData(e.target).get("password");
+  const msg = document.getElementById("login-msg");
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/login`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password }),
+    });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || "Incorrect password");
+    ADMIN_TOKEN = body.token;
+    sessionStorage.setItem("susss_admin_token", ADMIN_TOKEN);
+    showDashboard();
+  } catch (err) {
+    msg.textContent = err.message; msg.className = "form-msg err"; msg.style.display = "block";
+  }
+});
+
+document.getElementById("logout-btn").addEventListener("click", () => {
+  sessionStorage.removeItem("susss_admin_token");
+  location.reload();
+});
+
+document.querySelectorAll(".admin-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+  });
+});
+
+async function loadNews() {
+  const items = await susssGet("news");
+  const tbody = document.querySelector("#news-table tbody");
+  tbody.innerHTML = items.map(n => `
+    <tr>
+      <td>${new Date(n.date).toLocaleDateString()}</td>
+      <td><strong>${n.title}</strong><br><span class="muted" style="font-size:.85rem;">${n.summary}</span></td>
+      <td><button class="del-btn" onclick="deleteNews('${n.id}')">Remove</button></td>
+    </tr>`).join("") || `<tr><td colspan="3" class="muted">No announcements yet.</td></tr>`;
+}
+async function deleteNews(id) {
+  await authedFetch(`news/${id}`, { method: "DELETE" });
+  loadNews();
+}
+document.getElementById("news-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("news-msg");
+  msg.style.display = "none";
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  try {
+    const res = await authedFetch("news", { method: "POST", body: JSON.stringify(data) });
+    if (res.status === 401) return sessionExpired();
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || "Could not publish this announcement.");
+    e.target.reset();
+    loadNews();
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.className = "form-msg err";
+    msg.style.display = "block";
+  }
+});
+
+// If the backend has restarted since you signed in, your token is no
+// longer valid — send you back to the login screen instead of failing silently.
+function sessionExpired() {
+  sessionStorage.removeItem("susss_admin_token");
+  ADMIN_TOKEN = null;
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("login-panel").style.display = "block";
+  const msg = document.getElementById("login-msg");
+  msg.textContent = "Your session expired (the server was restarted). Please sign in again.";
+  msg.className = "form-msg err";
+  msg.style.display = "block";
+}
+
+async function loadFaculty() {
+  const items = await susssGet("faculty");
+  const tbody = document.querySelector("#faculty-table tbody");
+  tbody.innerHTML = items.map(f => `
+    <tr>
+      <td>${f.photoUrl ? `<img src="${API_BASE}${f.photoUrl}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">` : "—"} ${f.name}</td>
+      <td>${f.role}</td><td>${f.department}</td>
+      <td><button class="del-btn" onclick="deleteFaculty('${f.id}')">Remove</button></td>
+    </tr>`).join("")
+    || `<tr><td colspan="4" class="muted">No faculty listed yet.</td></tr>`;
+}
+async function deleteFaculty(id) {
+  await authedFetch(`faculty/${id}`, { method: "DELETE" });
+  loadFaculty();
+}
+document.getElementById("faculty-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("faculty-msg");
+  msg.style.display = "none";
+  const formData = new FormData(e.target); // includes the photo file automatically
+  try {
+    const res = await authedFetch("faculty", { method: "POST", body: formData });
+    if (res.status === 401) return sessionExpired();
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || "Could not add faculty member.");
+    e.target.reset();
+    loadFaculty();
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.className = "form-msg err";
+    msg.style.display = "block";
+  }
+});
+
+async function loadInbox() {
+  const res = await authedFetch("submissions");
+  const items = await res.json();
+  const tbody = document.querySelector("#inbox-table tbody");
+  tbody.innerHTML = items.map(s => `
+    <tr>
+      <td>${new Date(s.date).toLocaleDateString()}</td>
+      <td>${s.type}</td>
+      <td>${s.name || s.studentName || "—"}<br><span class="muted" style="font-size:.82rem;">${s.email || s.phone || ""}</span></td>
+      <td style="max-width:320px;">${s.message || s.summary || ""}</td>
+    </tr>`).join("") || `<tr><td colspan="4" class="muted">No submissions yet.</td></tr>`;
+}
+
+if (ADMIN_TOKEN) showDashboard();
+</script>
+</body>
+</html>

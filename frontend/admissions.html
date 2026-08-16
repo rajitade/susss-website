@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admissions — SUSSS</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Admissions</div>
+    <h1>Admission is selective, merit-based, and begins after Grade 8</h1>
+    <p>Entrance examination · Personal interview · 8% acceptance rate</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="eyebrow">How it works</div>
+    <h2 style="font-size:1.6rem; max-width:600px;">Three steps to a place at SUSSS</h2>
+    <div class="grid grid-3" style="margin-top:26px;">
+      <div class="card">
+        <div class="eyebrow">Step 1</div>
+        <h3>Complete Grade 8</h3>
+        <p class="muted" style="font-size:.94rem;">Eligibility begins once a candidate has finished Grade 8 at any school in Ethiopia.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Step 2</div>
+        <h3>Entrance examination</h3>
+        <p class="muted" style="font-size:.94rem;">Candidates sit a competitive academic entrance examination administered by the school.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Step 3</div>
+        <h3>Personal interview</h3>
+        <p class="muted" style="font-size:.94rem;">Successful candidates are invited to a personal interview before a final offer is made.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container">
+    <div class="eyebrow">Admissions history</div>
+    <h2 style="font-size:1.6rem;">Applied, enrolled, and graduated by class</h2>
+    <div class="scoresheet" style="margin-top:22px;">
+      <div class="scoresheet-row"><div class="label">Class of 2024 — 1,320 applied, 104 enrolled, 104 graduated</div><div class="value">8%</div><div class="tag">Acceptance rate</div></div>
+      <div class="scoresheet-row"><div class="label">Class of 2025 — 1,450 applied, 102 enrolled, 102 graduated</div><div class="value">8%</div><div class="tag">Acceptance rate</div></div>
+      <div class="scoresheet-row"><div class="label">Class of 2026 — 1,500 applied, 106 enrolled, 106 graduated</div><div class="value">8%</div><div class="tag">Acceptance rate</div></div>
+    </div>
+    <p class="muted" style="margin-top:16px; font-size:.9rem;">
+      [Placeholder — insert this year's application deadline, exam date, and required documents once finalized. Suggested items: birth certificate, Grade 8 transcript, two passport photos, proof of residence.]
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="container grid grid-2" style="align-items:start; gap:48px;">
+    <div>
+      <div class="eyebrow">What we look for</div>
+      <h2 style="font-size:1.6rem;">Talent first, background second</h2>
+      <p class="muted">SUSSS was built to find and cultivate academic talent regardless of a family's means — every enrolled student qualifies for free lunch, and 40% are the first in their family to attend college. The entrance exam and interview are designed to identify strong reasoning and academic potential, not prior access to resources.</p>
+      <ul class="muted" style="padding-left:20px;">
+        <li>Strong performance through Grade 8, regardless of school of origin</li>
+        <li>Demonstrated reasoning ability in the entrance examination</li>
+        <li>Motivation and clarity of purpose in the interview</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:.2em;">Request admissions information</h3>
+      <p class="muted" style="font-size:.9rem;">Leave your details and our admissions office will follow up with the current application timeline.</p>
+      <form id="admissions-form">
+        <div style="display:grid; gap:14px; margin-top:16px;">
+          <div>
+            <label style="font-size:.85rem; font-weight:600;">Student full name</label>
+            <input required name="studentName" type="text" style="width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius); margin-top:4px;">
+          </div>
+          <div>
+            <label style="font-size:.85rem; font-weight:600;">Parent / guardian name</label>
+            <input required name="guardianName" type="text" style="width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius); margin-top:4px;">
+          </div>
+          <div class="grid grid-2" style="gap:14px;">
+            <div>
+              <label style="font-size:.85rem; font-weight:600;">Phone</label>
+              <input required name="phone" type="tel" style="width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius); margin-top:4px;">
+            </div>
+            <div>
+              <label style="font-size:.85rem; font-weight:600;">Email</label>
+              <input name="email" type="email" style="width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius); margin-top:4px;">
+            </div>
+          </div>
+          <div>
+            <label style="font-size:.85rem; font-weight:600;">Current grade / school</label>
+            <input name="currentGrade" type="text" placeholder="e.g. Grade 8, Fitche Elementary" style="width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius); margin-top:4px;">
+          </div>
+          <div>
+            <label style="font-size:.85rem; font-weight:600;">Message (optional)</label>
+            <textarea name="message" rows="3" style="width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius); margin-top:4px; font-family:inherit;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content:center; border:none; cursor:pointer;">Submit inquiry</button>
+        </div>
+      </form>
+      <div id="admissions-msg" class="form-msg"></div>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer" class="site-footer"></footer>
+<script src="js/layout.js"></script>
+<script src="js/api.js"></script>
+<script>
+  susssBindForm("admissions-form", "admissions/inquiry", "admissions-msg");
+</script>
+</body>
+</html>

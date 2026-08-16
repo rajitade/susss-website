@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty & Staff — SUSSS</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Faculty</div>
+    <h1>30 faculty. 100% hold a Master's degree, including two PhDs.</h1>
+    <p>All faculty are employed directly by Salale University.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="eyebrow">Directory</div>
+    <h2 style="font-size:1.6rem;">Meet the faculty</h2>
+    <p class="muted" style="max-width:640px;">This directory is managed from the school office — new staff can be added anytime from the <a href="admin.html" style="color:var(--teal-700);">admin panel</a> without touching the website's code.</p>
+    <div id="faculty-grid" class="grid grid-3" style="margin-top:26px;">
+      <p class="muted">Loading directory…</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container">
+    <div class="eyebrow">Departments</div>
+    <h2 style="font-size:1.6rem;">12 academic departments</h2>
+    <div class="tag-strip" style="margin-top:20px;">
+      <span class="pill">English</span><span class="pill">Amharic</span><span class="pill">Oromo</span>
+      <span class="pill">Mathematics</span><span class="pill">Biology</span><span class="pill">Chemistry</span>
+      <span class="pill">Physics</span><span class="pill">History</span><span class="pill">Civics</span>
+      <span class="pill">ICT</span><span class="pill">Agriculture</span>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer" class="site-footer"></footer>
+<script src="js/layout.js"></script>
+<script src="js/api.js"></script>
+<script>
+  susssGet("faculty")
+    .then((list) => {
+      const grid = document.getElementById("faculty-grid");
+      if (!list.length) { grid.innerHTML = '<p class="muted">No faculty profiles published yet.</p>'; return; }
+      grid.innerHTML = list.map(f => `
+        <div class="card" style="text-align:center;">
+          ${f.photoUrl
+            ? `<img src="${API_BASE}${f.photoUrl}" alt="${f.name}" style="width:96px; height:96px; border-radius:50%; object-fit:cover; margin:0 auto 14px;">`
+            : `<div class="ph" style="width:96px; height:96px; min-height:0; border-radius:50%; margin:0 auto 14px;">Photo</div>`
+          }
+          <h3 style="margin-bottom:.1em; font-size:1.05rem;">${f.name}</h3>
+          <p class="muted" style="margin:0 0 .3em; font-size:.88rem;">${f.role}</p>
+          <span class="pill">${f.department}</span>
+        </div>`).join("");
+    })
+    .catch(() => {
+      document.getElementById("faculty-grid").innerHTML = '<p class="muted">The directory is temporarily unavailable.</p>';
+    });
+</script>
+</body>
+</html>
