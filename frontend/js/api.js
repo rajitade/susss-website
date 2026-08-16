@@ -1,8 +1,6 @@
 // Talks to the SUSSS backend (see /backend). Change API_BASE if you
 // deploy the API on a different host than the one serving these pages.
-const API_BASE = window.location.port === "4000"
-  ? ""
-  : "http://localhost:4000";
+const API_BASE = "https://susss-website.onrender.com";
 
 async function susssPost(path, data) {
   const res = await fetch(`${API_BASE}/api/${path}`, {
